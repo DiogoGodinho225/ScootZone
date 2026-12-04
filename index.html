@@ -1,105 +1,151 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCOOTZONE — MOBILIDADE ELÉTRICA</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="src/css/style.css">
 </head>
+
 <body>
 
     <header class="navbar">
         <div class="container">
             <a href="index.html" class="brand-logo" aria-label="SCOOTZONE Página Inicial">
                 <!-- Logótipo (SVG) -->
-                <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="28" height="28" rx="6" stroke="#38BDF8" stroke-width="2.5"/>
-                    <path d="M10 11H22L10 21H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="28" height="28" rx="6" stroke="#38BDF8" stroke-width="2.5" />
+                    <path d="M10 11H22L10 21H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
                 </svg>
                 <span class="logo-text">SCOOT<span>ZONE</span></span>
             </a>
 
             <nav class="nav-links">
-                <a href="index.html" class="active">CATÁLOGO</a>
+                <div class="nav-link active">
+                    <a href="#product-grid" class="nav-item">Trotinetes</a>
+                    <div class="marcador"></div>
+                </div>
+                <div class="nav-link">
+                    <a href="#" class="nav-item">Acessórios</a>
+                    <div class="marcador"></div>
+                </div>
+                <div class="nav-link">
+                    <a href="#" class="nav-item active">Apoio</a>
+                    <div class="marcador"></div>
+                </div>
             </nav>
         </div>
     </header>
 
     <section class="hero">
-        <div class="container">
-            <span class="hero-kicker">COLEÇÃO 2026 / 2027</span>
-            <p>EXPLORA A NOSSA GAMA DE TROTINETES DE ALTA PERFORMANCE. SELECIONA O MODELO PRINCIPAL PARA INSPECIONAR TODOS OS DETALHES EM AMBIENTE 3D INTERATIVO.</p>
+        <div class="hero-content">
+            <h3>• Mobilidade Elétrica</h3>
+            <p>Trotinetes elétricas para transformar as tuas deslocações do dia a dia</p>
+            <button>Explorar Modelos <span>→</span></button>
+        </div>
+        <div class="hero-img">
+            <img src="src/img/hero-img.png" alt="ScootZone S2" />
         </div>
     </section>
 
     <main class="container">
         <div class="section-header">
-            <span class="section-subtitle">FROTA DISPONÍVEL</span>
+            <div class="section-subtitle">01 / O CATÁLOGO</div>
             <h2 class="section-title">CATÁLOGO DE MODELOS</h2>
+            <p>Compara a autonomia e a potência dos modelos e escolhe o que melhor se adapta aos teus trajetos.</p>
         </div>
-        
-        <div class="product-grid">
+
+        <div class="filters">
+            <ul>
+                <li>
+                    <button class="active">Todos os modelos</button>
+                </li>
+                <li>
+                    <button>Cidade</button>
+                </li>
+                <li>
+                    <button>Longo alcance</button>
+                </li>
+                <li>
+                    <button>Desempenho</button>
+                </li>
+            </ul>
+
+            <div class="filters-info">
+                <span>3 modelos</span>
+                <select>
+                    <option>Em destaque</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
             <!-- PRODUTO 1:(Abre a página 3D) -->
             <article class="product-card featured">
-                <span class="badge">EXPERIÊNCIA 3D INTERATIVA</span>
                 <div class="product-image">
-                    <img src="https://placehold.co/400x300/0f172a/38bdf8?text=SCOOTZONE+PRO+X1" alt="SCOOTZONE PRO X1">
+                    <img src="src/img/SCOOTZONES2.png" alt="SCOOTZONE S2">
                 </div>
                 <div class="product-info">
-                    <span class="product-category">SÉRIE FLAGSHIP</span>
-                    <h3>SCOOTZONE PRO X1</h3>
-                    <p class="specs">AUTONOMIA 45 KM • 25 KM/H • MOTOR 500W</p>
+                    <span class="product-category">Cidade</span>
+                    <div class="info">
+                        <h3>ScootZone S2</h3>
+                        <span class="preço">449€</span>
+                    </div>
+                    <div class="specs">
+                        <p><span><img src="src/img/ÍconeAutonomia.svg" alt="Ícone Autonomia"></span> 35 km</p>
+                        <p><span><img src="src/img/ÍconeVelocidade.svg" alt="Ícone Velocidade"></span> 25 km/h</p>
+                        <p><span><img src="src/img/ÍconePotência.svg" alt="Ícone Potência"></span> 350 W</p>
+                    </div>
                     <div class="card-footer">
-                        <span class="price">599,00 €</span>
-                        <a href="produto.html" class="btn-primary">EXPLORAR EM 3D</a>
+                        <p>Ver modelo</p>
+                        <span>↗</span>
                     </div>
                 </div>
             </article>
 
-            <!-- PRODUTO 2: Modelo gerado via script Blender -->
-            <article class="product-card">
+            <article class="product-card featured">
                 <div class="product-image">
-                    <img src="https://placehold.co/400x300/f1f5f9/475569?text=SCOOTZONE+CITY+LITE" alt="SCOOTZONE CITY LITE">
+                    <img src="src/img/SCOOTZONER3.png" alt="SCOOTZONE R3">
                 </div>
                 <div class="product-info">
-                    <span class="product-category">SÉRIE URBANA</span>
-                    <h3>SCOOTZONE CITY LITE</h3>
-                    <p class="specs">AUTONOMIA 25 KM • 20 KM/H • MOTOR 300W</p>
+                    <span class="product-category">Longo Alcance</span>
+                    <div class="info">
+                        <h3>ScootZone R3</h3>
+                        <span class="preço">649€</span>
+                    </div>
+                    <div class="specs">
+                        <p><span><img src="src/img/ÍconeAutonomia.svg" alt="Ícone Autonomia"></span> 60 km</p>
+                        <p><span><img src="src/img/ÍconeVelocidade.svg" alt="Ícone Velocidade"></span> 25 km/h</p>
+                        <p><span><img src="src/img/ÍconePotência.svg" alt="Ícone Potência"></span> 500 W</p>
+                    </div>
                     <div class="card-footer">
-                        <span class="price">349,00 €</span>
-                        <button class="btn-secondary" disabled>INDISPONÍVEL EM 3D</button>
+                        <p>Ver modelo</p>
+                        <span>↗</span>
                     </div>
                 </div>
             </article>
 
-            <!-- PRODUTO 3: Modelo gerado via script Blender -->
-            <article class="product-card">
+            <article class="product-card featured">
                 <div class="product-image">
-                    <img src="https://placehold.co/400x300/f1f5f9/475569?text=SCOOTZONE+TITAN+XR" alt="SCOOTZONE TITAN XR">
+                    <img src="src/img/SCOOTZONE.png" alt="SCOOTZONE S2">
                 </div>
                 <div class="product-info">
-                    <span class="product-category">SÉRIE TODO-O-TERRENO</span>
-                    <h3>SCOOTZONE TITAN XR</h3>
-                    <p class="specs">AUTONOMIA 65 KM • 25 KM/H • SUSPENSÃO DUPLA</p>
-                    <div class="card-footer">
-                        <span class="price">899,00 €</span>
-                        <button class="btn-secondary" disabled>INDISPONÍVEL EM 3D</button>
+                    <span class="product-category">Desempenho</span>
+                    <div class="info">
+                        <h3>ScootZone X1</h3>
+                        <span class="preço">899€</span>
                     </div>
-                </div>
-            </article>
-
-            <!-- PRODUTO 4: Modelo gerado via script Blender -->
-            <article class="product-card">
-                <div class="product-image">
-                    <img src="https://placehold.co/400x300/f1f5f9/475569?text=SCOOTZONE+ULTRA+FOLD" alt="SCOOTZONE ULTRA FOLD">
-                </div>
-                <div class="product-info">
-                    <span class="product-category">SÉRIE COMPACTA</span>
-                    <h3>SCOOTZONE ULTRA FOLD</h3>
-                    <p class="specs">AUTONOMIA 30 KM • DOBRÁVEL • 11 KG</p>
+                    <div class="specs">
+                        <p><span><img src="src/img/ÍconeAutonomia.svg" alt="Ícone Autonomia"></span> 75 km</p>
+                        <p><span><img src="src/img/ÍconeVelocidade.svg" alt="Ícone Velocidade"></span> 25 km/h</p>
+                        <p><span><img src="src/img/ÍconePotência.svg" alt="Ícone Potência"></span> 800 W</p>
+                    </div>
                     <div class="card-footer">
-                        <span class="price">429,00 €</span>
-                        <button class="btn-secondary" disabled>INDISPONÍVEL EM 3D</button>
+                        <p>Ver modelo</p>
+                        <span>↗</span>
                     </div>
                 </div>
             </article>
@@ -107,10 +153,49 @@
     </main>
 
     <footer>
+        <div class="facts">
+            <div class="fact">
+                <div class="icon">
+                    <img src="src/img/ÍconeEntregas.png" />
+                </div>
+                <div class="fact">
+                    <h3>Envio gratuito</h3>
+                    <p>Em Portugal Continental</p>
+                </div>
+            </div>
+            <div class="fact">
+                <div class="icon">
+                    <img src="src/img/Vector.png" />
+                </div>
+                <div class="fact">
+                    <h3>3 anos de garantia</h3>
+                    <p>Nas trotinetes Elétricas</p>
+                </div>
+            </div>
+            <div class="fact">
+                <div class="icon">
+                    <img src="src/img/ÍconeApoio.png" />
+                </div>
+                <div class="fact">
+                    <h3>Apoio em português</h3>
+                    <p>Antes e depois da compra</p>
+                </div>
+            </div>
+        </div>
         <div class="container">
-            <p>SCOOTZONE MOBILITY SYSTEMS • SISTEMAS GRÁFICOS E INTERAÇÃO (2026/2027) — ESTG / IPLEIRIA[cite: 1]</p>
+            <div class="company">
+                <h2>SCOOTZONE.</h2>
+                <p>© 2026 SCOOTZONE</p>
+            </div>
+            <ul>
+                <li>Envios e devoluções</li>
+                <li>Contactos</li>
+                <li>Privacidade</li>
+            </ul>
+
         </div>
     </footer>
 
 </body>
+
 </html>
