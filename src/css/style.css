@@ -375,7 +375,8 @@ footer {
     padding-bottom: 2rem;
 }
 
-footer .facts {
+footer .facts,
+.product-specs {
     background-color: #daebf2;
     border-radius: 12px;
     padding: 20px 32px;
@@ -386,33 +387,38 @@ footer .facts {
     flex-wrap: wrap;
 }
 
-footer .facts>.fact {
+footer .facts>.fact,
+.spec {
     display: flex;
     align-items: center;
     gap: 14px;
 }
 
-footer .icon {
+footer .icon,
+.spec .icon {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
-footer .icon img {
+footer .icon img,
+.spec .icon img {
     width: 24px;
     height: 24px;
     object-fit: contain;
     display: block;
 }
 
-footer .fact .fact {
+footer .fact .fact,
+.spec .spec-info {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-footer .fact h3 {
+footer .fact h3,
+.spec .spec-info {
     margin: 0;
     font-size: 0.9rem;
     font-weight: 700;
@@ -420,7 +426,8 @@ footer .fact h3 {
     font-family: "Inter", sans-serif;
 }
 
-footer .fact p {
+footer .fact p,
+.spec p {
     margin: 0;
     font-size: 0.8rem;
     color: #62665A;
@@ -445,7 +452,7 @@ footer .company {
 footer .company h2 {
     margin: 0;
     font-size: 1.2rem;
-    font-weight: 900;   
+    font-weight: 900;
     font-family: "space grotesk", sans-serif;
     color: black;
 }
@@ -480,14 +487,395 @@ footer ul li:hover {
     color: #111111;
 }
 
-
-
-
 /* Página de Detalhe (3D) */
+
 .product-detail-layout {
+    margin-top: 1rem;
+}
+
+.path {
+    display: flex;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #62665A;
+    text-decoration: none;
+
+}
+
+.path a {
+    color: #62665A;
+    text-decoration: none;
+}
+
+.path .current {
+    font-weight: 500;
+    color: black;
+}
+
+.viewer-section {
+    display: flex;
+    margin-top: 1.2rem;
+}
+
+.left-side {
+    width: 110%;
+}
+
+#canvas-container {
+    border: 1px solid black;
+    width: 100%;
+    border-radius: 10px;
+}
+
+.right-side {
+    display: flex;
+    flex-direction: column;
+    padding: 0px 50px;
+    width: 100%;
+}
+
+.tags {
+    display: flex;
+    gap: 20px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    color: black;
+
+}
+
+.tag:first-of-type {
+    background-color: #E9EEE5;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.tag:last-of-type {
+    background-color: #38BDF8;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.right-side h1 {
+    font-family: "space grotesk", sans-serif;
+    font-size: 3rem;
+    color: black;
+}
+
+.right-side .description {
+    color: #62665A;
+    font-size: 0.75rem;
+    font-family: "Inter", sans-serif;
+}
+
+.right-side .info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #DEDED4;
+}
+
+.right-side .price-large {
+    color: #38BDF8;
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.price-large span {
+    color: #62665A;
+    font-family: "Inter", sans-serif;
+    font-weight: normal;
+    font-size: 0.65rem;
+}
+
+.right-side .info p:last-of-type {
+    color: #365E37;
+    font-family: "Inter", sans-serif;
+    font-size: 0.8rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.color-options,
+.action-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.color-options button.active,
+.action-buttons button.active {
+    border: 1px solid black;
+}
+
+.color-options button .check,
+.action-buttons button .check {
+    display: none;
+}
+
+.color-options button.active .check,
+.action-buttons button.active .check {
+    display: inline-block;
+    position: absolute;
+    right: 8px;
+}
+
+.color-options button,
+.action-buttons button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: 1px solid #DEDED4;
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    background-color: white;
+}
+
+.color-options .cor {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.cor-preto {
+    background-color: #111827;
+}
+
+.cor-azul {
+    background-color: #2563eb;
+}
+
+.cor-vermelho {
+    background-color: #dc2626;
+}
+
+.cor-branco {
+    background-color: #ffffff;
+    border: 1px solid black;
+}
+
+.control-group label {
+    padding: 5px 0;
+    font-size: 0.75rem;
+    font-weight: bold;
+    font-family: "Inter", sans-serif;
+}
+
+.btn-buy {
+    display: flex;
+    margin-top: 20px;
+    justify-content: space-between;
+    padding: 10px 20px;
+    align-items: center;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    color: white;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 5px;
+    font-size: 0.75rem;
+}
+
+.btn-buy:hover {
+    cursor: pointer;
+    background-color: var(--primary-hover);
+}
+
+.camera-presets {
+    margin-top: 10px;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.camera-presets button {
+    color: #62665A;
+    border: 1px solid #62665A;
+    background-color: white;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.camera-presets span {
+    font-size: 0.75rem;
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    font-size: 0.5rem;
+    gap: 8px;
+    color: #62665A;
+    font-family: "Inter", sans-serif;
+}
+
+.alert span img {
+    width: 15px;
+}
+
+.product-specs {
+    display: flex !important;
+    flex-wrap: nowrap;
+    margin-top: 30px;
+}
+
+.product-specs .spec {
+    border-right: 1px solid #D2DACE;
+    width: 100%;
+}
+
+.spec:last-of-type {
+    border: none;
+}
+
+.spec .icon {
+    background-color: white;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.spec-info p {
+    font-size: 0.6rem !important;
+    font-weight: 500;
+}
+
+.ficha-modelo {
+    padding: 40px 24px;
+}
+
+.ficha-grid {
+    max-width: 1200px;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 30px;
-    margin-top: 2rem;
-    margin-bottom: 4rem;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-top: 12px;
+}
+
+.card-specs {
+    padding: 28px 32px;
+    border: 1px solid #D2DACE;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.specs-titulo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-family: "space grotesk", sans-serif;
+    color: black;
+}
+
+.spec-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #D2DACE;
+    font-family: "Inter", sans-serif;
+}
+
+.spec-linha:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+.spec-linha dt {
+    color: #62665A;
+    font-size: 0.85rem;
+}
+
+.spec-linha dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+.ficha-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-dark {
+    background-color: black;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-dark .card-kicker {
+    color: var(--primary);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+}
+
+.card-dark-titulo {
+    color: white;
+    font-weight: 700;
+    font-family: "space grotesk", sans-serif;
+    font-size: 1.2rem;
+}
+
+.card-dark-texto {
+    color: #CFD4C9;
+    font-family: "Inter", sans-serif;
+    font-size: 0.7rem;
+}
+
+/* Cartão de benefícios */
+.card-beneficios {
+    padding: 20px 24px;
+    background-color: white;
+    border: 1px solid #D2DACE;
+    border-radius: 10px;
+}
+
+.beneficio-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.beneficio-icone {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.beneficio-titulo {
+    margin: 0 0 2px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.beneficio-texto {
+    font-family: "Inter", sans-serif;
+    color: #62665A;
+    font-size: 0.75rem;
+}
+
+.beneficio-divisor {
+    border: none;
+    border-top: 1px solid #D2DACE;
+    margin: 12px 0;
 }

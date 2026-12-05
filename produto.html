@@ -1,97 +1,248 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCOOTZONE PRO X1 — VISUALIZAÇÃO 3D</title>
+    <title>SCOOTZONE S2</title>
     <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="icon" type="image/svg+xml"
+        href='data:image/svg+xml,<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="28" height="28" rx="6" stroke="%2338BDF8" stroke-width="2.5"/><path d="M10 11H22L10 21H22" stroke="%23FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
 </head>
-<body>
 
+<body>
     <header class="navbar">
         <div class="container">
             <a href="index.html" class="brand-logo" aria-label="SCOOTZONE Página Inicial">
-                <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="28" height="28" rx="6" stroke="#38BDF8" stroke-width="2.5"/>
-                    <path d="M10 11H22L10 21H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Logótipo (SVG) -->
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="28" height="28" rx="6" stroke="#38BDF8" stroke-width="2.5" />
+                    <path d="M10 11H22L10 21H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
                 </svg>
                 <span class="logo-text">SCOOT<span>ZONE</span></span>
             </a>
 
             <nav class="nav-links">
-                <a href="index.html">← VOLTAR AO CATÁLOGO</a>
+                <div class="nav-link active">
+                    <a href="#product-grid" class="nav-item">Trotinetes</a>
+                    <div class="marcador"></div>
+                </div>
+                <div class="nav-link">
+                    <a href="#" class="nav-item">Acessórios</a>
+                    <div class="marcador"></div>
+                </div>
+                <div class="nav-link">
+                    <a href="#" class="nav-item active">Apoio</a>
+                    <div class="marcador"></div>
+                </div>
             </nav>
         </div>
     </header>
 
     <main class="container product-detail-layout">
-        
+
+        <div class="path">
+            <a href="index.html">← Trotinetes</a>
+            <span> > </span>
+            <span class="current">SCOOTZONE S2</span>
+        </div>
+
         <!-- COLUNA ESQUERDA: ÁREA DE RENDERIZAÇÃO 3D -->
         <section class="viewer-section">
-            <div id="canvas-container">
-                <div id="loading-overlay">A CARREGAR MODELO 3D...</div>
+            <div class="left-side">
+                <canvas id="canvas-container">
+                    <div id="loading-overlay">A CARREGAR MODELO 3D...</div>
+                </canvas>
+
+                <!-- Barra rápida de ângulos de câmara -->
+                <div class="camera-presets">
+                    <span>VISTAS:</span>
+                    <button type="button" class="btn-outline" data-view="default">PERSPETIVA</button>
+                    <button type="button" class="btn-outline" data-view="front">FRENTE</button>
+                    <button type="button" class="btn-outline" data-view="side">LATERAL</button>
+                    <button type="button" class="btn-outline" data-view="top">TOPO</button>
+                </div>
             </div>
-            
-            <!-- Barra rápida de ângulos de câmara -->
-            <div class="camera-presets">
-                <span>VISTAS:</span>
-                <button type="button" class="btn-outline" data-view="default">PERSPETIVA</button>
-                <button type="button" class="btn-outline" data-view="front">FRENTE</button>
-                <button type="button" class="btn-outline" data-view="side">LATERAL</button>
-                <button type="button" class="btn-outline" data-view="top">TOPO</button>
+            <div class="right-side">
+                <div class="product-header">
+                    <div class="tags">
+                        <span class="tag">Cidade</span>
+                        <span class="tag">Mais vendida</span>
+                    </div>
+
+                    <h1>ScootZone S2</h1>
+                    <p class="description">
+                        Uma trotinete dobrável para ir para o trabalho, apanhar o comboio ou fazer recados na cidade.
+                    </p>
+                    <div class="info">
+                        <p class="price-large">449€<span>IVA Incluído</span></p>
+                        <p>• Em stock</p>
+                    </div>
+
+                </div>
+
+                <!-- Controlo 1: Mudar Cor -->
+                <div class="control-group">
+                    <label>Cor: <span class="cor-atual"></span></label>
+                    <div class="color-options">
+                        <button value="Preto" class="active"><span class="cor cor-preto"></span>Preto<span
+                                class="check">✓</span></button>
+                        <button value="Azul"><span class="cor cor-azul"></span>Azul<span class="check">✓</span></button>
+                        <button value="Vermelho"><span class="cor cor-vermelho"></span>Vermelho<span
+                                class="check">✓</span></button>
+                        <button value="Branco"><span class="cor cor-branco"></span>Branco<span
+                                class="check">✓</span></button>
+                    </div>
+                </div>
+
+                <!-- Controlo 2: Animações / Estados do Produto -->
+                <div class="control-group">
+                    <label>Estados e Animações</label>
+                    <div class="action-buttons">
+                        <button type="button" id="btn-fold" value="dobrar" class="btn-control active"></span>Dobrar /
+                            Desdobrar<span class="check">✓</span></button>
+                        <button type="button" id="btn-wheels" value="movimentar" class="btn-control"></span>Simular
+                            movimento<span class="check">✓</span></button>
+                    </div>
+                </div>
+
+
+                <button type="button" class="btn-buy">ADICIONAR AO CARRINHO<span><img
+                            src="src/img/ÍconeSaco.png" /></span></button>
+                <p class="alert"><span><img src="/src/img/ÍconeEntregas.png" /></span> Envio gratuito em Portugal
+                    continental</p>
             </div>
+
         </section>
 
-        <!-- COLUNA DIREITA: CONTROLOS DE INTERAÇÃO E DETALHES -->
-        <aside class="controls-section">
-            <div class="product-header">
-                <span class="tag">MODELO INTERATIVO 3D</span>
-                <h1>SCOOTZONE PRO X1</h1>
-                <p class="price-large">599,00 €</p>
-                <p class="description">
-                    CONCEBIDA PARA DESLOCAÇÕES URBANAS ÁGEIS. UTILIZA O RATO PARA RODAR (360º) E FAZER ZOOM NO MODELO 3D OU USA OS CONTROLOS ABAIXO.
-                </p>
-            </div>
-
-            <!-- Controlo 1: Mudar Cor -->
-            <div class="control-group">
-                <label>1. COR DO CHASSIS</label>
-                <div class="color-options">
-                    <button type="button" class="color-swatch active" data-color="#1e293b" style="background-color: #1e293b;" title="Preto Mate"></button>
-                    <button type="button" class="color-swatch" data-color="#dc2626" style="background-color: #dc2626;" title="Vermelho Racing"></button>
-                    <button type="button" class="color-swatch" data-color="#0284c7" style="background-color: #0284c7;" title="Azul Elétrico"></button>
-                    <button type="button" class="color-swatch" data-color="#f8fafc" style="background-color: #f8fafc;" title="Branco Pérola"></button>
+        <div class="product-specs">
+            <div class="spec">
+                <div class="icon">
+                    <img src="src/img/ÍconeAutonomia.svg" />
+                </div>
+                <div class="spec-info">
+                    <h3>Até 35 km</h3>
+                    <p>Autonomia estimada</p>
                 </div>
             </div>
-
-            <!-- Controlo 2: Animações / Estados do Produto -->
-            <div class="control-group">
-                <label>2. ESTADOS E ANIMAÇÕES</label>
-                <div class="action-buttons">
-                    <button type="button" id="btn-fold" class="btn-control">DOBRAR / DESDOBRAR</button>
-                    <button type="button" id="btn-wheels" class="btn-control">SIMULAR MOVIMENTO</button>
-                    <button type="button" id="btn-lights" class="btn-control">LIGAR / DESLIGAR FAROL</button>
+            <div class="spec">
+                <div class="icon">
+                    <img src="src/img/ÍconeVelocidade.svg" />
+                </div>
+                <div class="spec-info">
+                    <h3>25 km/h</h3>
+                    <p>Velocidade máxima</p>
                 </div>
             </div>
-
-            <!-- Controlo 3: Ambiente / Utilização -->
-            <div class="control-group">
-                <label>3. CENÁRIO DE UTILIZAÇÃO</label>
-                <div class="action-buttons">
-                    <button type="button" id="btn-env-day" class="btn-control active">MODO DIA</button>
-                    <button type="button" id="btn-env-night" class="btn-control">MODO NOITE</button>
-                    <button type="button" id="btn-reset" class="btn-danger">REPOR ESTADO INICIAL</button>
+            <div class="spec">
+                <div class="icon">
+                    <img src="src/img/ÍconePotência.svg" />
+                </div>
+                <div class="spec-info">
+                    <h3>350 W</h3>
+                    <p>Potência do motor</p>
                 </div>
             </div>
+            <div class="spec">
+                <div class="icon">
+                    <img src="src/img/ÍconePeso.png" />
+                </div>
+                <div class="spec-info">
+                    <h3>14,5 kg</h3>
+                    <p>Peso da trotinete</p>
+                </div>
+            </div>
+        </div>
+        <p class="alert">A autonomia varia com o peso do condutor, o relevo e o modo de condução.</p>
 
-            <button type="button" class="btn-buy">ADICIONAR AO CARRINHO</button>
-        </aside>
+        <section class="ficha-modelo">
+            <header class="ficha-header">
+                <p class="section-subtitle">01 / FICHA DO MODELO</p>
+                <h1 class="section-title">O que convém saber</h1>
+            </header>
+
+            <div class="ficha-grid">
+                <div class="card card-specs">
+                    <h2 class="specs-titulo">Especificações técnicas</h2>
+
+                    <dl class="specs-lista">
+                        <div class="spec-linha">
+                            <dt>Autonomia estimada</dt>
+                            <dd>Até 35 km</dd>
+                        </div>
+                        <div class="spec-linha">
+                            <dt>Velocidade máxima</dt>
+                            <dd>25 km/h</dd>
+                        </div>
+                        <div class="spec-linha">
+                            <dt>Potência do motor</dt>
+                            <dd>350 W</dd>
+                        </div>
+                        <div class="spec-linha">
+                            <dt>Peso da trotinete</dt>
+                            <dd>14,5 kg</dd>
+                        </div>
+                        <div class="spec-linha">
+                            <dt>Tempo de carregamento</dt>
+                            <dd>Cerca de 5 h</dd>
+                        </div>
+                        <div class="spec-linha">
+                            <dt>Carga máxima</dt>
+                            <dd>100 kg</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                
+                <div class="ficha-sidebar">
+                    <article class="card card-dark">
+                        <p class="card-kicker">PARA QUEM É</p>
+                        <h2 class="card-dark-titulo">Trajetos curtos pela cidade</h2>
+                        <p class="card-dark-texto">
+                            Se combinas trotinete e transportes públicos, o formato dobrável ajuda a
+                            arrumá-la. Se sobes escadas todos os dias, tem em conta os 14,5 kg.
+                        </p>
+                    </article>
+
+                    <div class="card card-beneficios">
+                        <div class="beneficio-item">
+                            <span class="beneficio-icone" aria-hidden="true"><img src="src/img/ÍconeEntregas.png" /></span>
+                            <div class="beneficio-conteudo">
+                                <h3 class="beneficio-titulo">Envio gratuito</h3>
+                                <p class="beneficio-texto">Em Portugal continental</p>
+                            </div>
+                        </div>
+
+                        <hr class="beneficio-divisor" />
+
+                        <div class="beneficio-item">
+                            <span class="beneficio-icone" aria-hidden="true"><img src="src/img/Vector.png" /></span>
+                            <div class="beneficio-conteudo">
+                                <h3 class="beneficio-titulo">3 anos de garantia</h3>
+                                <p class="beneficio-texto">Apoio em português após a compra</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
     <footer>
         <div class="container">
-            <p>SCOOTZONE MOBILITY SYSTEMS • SISTEMAS GRÁFICOS E INTERAÇÃO (2026/2027) — ESTG / IPLEIRIA[cite: 1]</p>
+            <div class="company">
+                <h2>SCOOTZONE.</h2>
+                <p>© 2026 SCOOTZONE</p>
+            </div>
+            <ul>
+                <li>Envios e devoluções</li>
+                <li>Contactos</li>
+                <li>Privacidade</li>
+            </ul>
+
         </div>
     </footer>
 
@@ -104,7 +255,8 @@
         }
     </script>
 
-    <script type="module" src="js/main.js"></script>
+    <script type="module" defer src="src/js/script.js"></script>
 
 </body>
+
 </html>
