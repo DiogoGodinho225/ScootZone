@@ -62,7 +62,7 @@ if (menuCanvas) {
 
         acaoDobrar = misturador.clipAction(gltf.animations[1]);
         acaoMovimento = misturador.clipAction(gltf.animations[0]);
-    })
+    
         modeloTrotinete.traverse((child) => {
             if (child.isMesh) {
                 console.log("Peça:", child.name, "| Material:", child.material.name);
@@ -239,7 +239,7 @@ if (menuCanvas) {
     animar();
 
 
-}
+
 
 
 
@@ -262,7 +262,7 @@ if (productCard) {
 
 
 
-
+}
 
 
 
