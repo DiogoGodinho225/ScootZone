@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Timer } from 'three/addons/misc/Timer.js';
 
 let cena = new THREE.Scene();
 
@@ -49,17 +50,78 @@ if (menuCanvas) {
 
     let carregador = new GLTFLoader();
 
+    let acaoDobrar = null;
+    let acaoMovimento = null;
+
     carregador.load('src/blender/Trotinete.gltf', function (gltf) {
         cena.add(gltf.scene);
         console.log(gltf.animations);
 
-        //gltf.animations.forEach((clip)=>{
-
-        //})
-
+        acaoDobrar = misturador.clipAction(gltf.animations[1]);
+        acaoMovimento = misturador.clipAction(gltf.animations[0]);
     })
 
     //Scripts iterativos do site
+
+    const btnDobrar = document.getElementById('btn-fold');
+
+    if (btnDobrar) {
+
+        btnDobrar.addEventListener("click", () => {
+            alternarDobrar();
+        })
+
+    }
+
+    const btnMovimento = document.getElementById("btn-movimento");
+
+    if (btnMovimento) {
+        btnMovimento.addEventListener("click", () => {
+            tocarMovimentoUmaVez();
+        })
+    }
+
+    function tocarMovimentoUmaVez() {
+        if (!acaoMovimento)
+            return;
+
+        acaoMovimento.stop();
+        acaoMovimento.reset();
+        acaoMovimento.setLoop(THREE.LoopOnce);
+        acaoMovimento.clampWhenFinished = true;
+        acaoMovimento.timeScale = 1;
+        acaoMovimento.play();
+    }
+
+    let dobrado = false;
+
+    function alternarDobrar() {
+        if (!acaoDobrar)
+            return;
+
+        acaoDobrar.paused = false;
+        acaoDobrar.setLoop(THREE.LoopOnce);
+        acaoDobrar.clampWhenFinished = true;
+        acaoDobrar.enabled = true;
+
+        if (!dobrado) {
+            acaoDobrar.timeScale = 1;
+            if (acaoDobrar.time === 0 || !acaoDobrar.isRunning()) {
+                acaoDobrar.time = 0;
+            }
+            acaoDobrar.play();
+            dobrado = true;
+        } else {
+            acaoDobrar.timeScale = -1;
+            if (acaoDobrar.time === 0 || acaoDobrar.time > acaoDobrar.getClip().duration) {
+                acaoDobrar.time = acaoDobrar.getClip().duration;
+            }
+            acaoDobrar.play();
+            dobrado = false;
+        }
+    }
+
+
     const btnsCameras = document.querySelectorAll('.camera');
 
     if (btnsCameras) {
@@ -116,31 +178,36 @@ if (menuCanvas) {
 
 
     let delta = 0;
-    //let clock = new THREE.Timer();
-    let latencia_minimo = 1 / 60;
+    const clock = new Timer();
+    const latencia_minimo = 1 / 60;
 
     function animar() {
         requestAnimationFrame(animar);
-        //clock.update();
-        //delta += clock.getDelta();
+        if (!renderer) return;
 
-        //if (delta < latencia_minimo) {
-        //  return
-        //}
+        clock.update();
+        delta += clock.getDelta();
 
-        //if(misturador != null){
-        //  misturadoFr.update(delta);
-        //}
+        if (delta < latencia_minimo) {
+            return;
+        }
 
-        controlos.update();
+        const passoFixo = Math.floor(delta / latencia_minimo) * latencia_minimo;
+        delta = delta % latencia_minimo;
+
+        if (controlos) {
+            controlos.update();
+        }
+
+        if (misturador) {
+            misturador.update(passoFixo);
+        }
+
         renderer.render(cena, camara);
-
-        misturador.update(Math.floor(delta / latencia_minimo) * latencia_minimo)
-        renderer.render(cena, camara)
-        delta = delta % latencia_minimo
     }
 
     animar();
+
 
 }
 
