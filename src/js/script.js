@@ -49,15 +49,19 @@ if (menuCanvas) {
 
     let carregador = new GLTFLoader();
 
+    let modeloTrotinete = null;
+
     carregador.load('src/blender/Trotinete.gltf', function (gltf) {
-        cena.add(gltf.scene);
+        modeloTrotinete = gltf.scene;
+        cena.add(modeloTrotinete);
         console.log(gltf.animations);
 
-        //gltf.animations.forEach((clip)=>{
-
-        //})
-
-    })
+        modeloTrotinete.traverse((child) => {
+            if (child.isMesh) {
+                console.log("Peça:", child.name, "| Material:", child.material.name);
+            }
+        });
+    });
 
     //Scripts iterativos do site
     const btnsCameras = document.querySelectorAll('.camera');
@@ -86,6 +90,25 @@ if (menuCanvas) {
         })
     }
 
+    const coresHex = {
+        "Preto": "#1e1e1e",
+        "Azul": "#6887cc",
+        "Vermelho": "#ee5a5a",
+        "Branco": "#f8fafc"
+    };
+
+    function mudarCorTrotinete(nomeCor) {
+        if (!modeloTrotinete || !coresHex[nomeCor]) return;
+
+        modeloTrotinete.traverse((child) => {
+            if (child.isMesh && child.material) {
+                if (child.material.name === "01 | Grafite metalizado.002") {
+                    child.material.color.set(coresHex[nomeCor]);
+                }
+            }
+        });
+    }
+
     const labelCor = document.getElementsByClassName('cor-atual')[0];
     const btnsCor = document.querySelectorAll('.color-options button');
 
@@ -98,6 +121,8 @@ if (menuCanvas) {
                 }
                 btnsCor.forEach((b) => b.classList.remove("active"));
                 botaoAtual.classList.add("active");
+
+                mudarCorTrotinete(botaoAtual.value);
             });
         });
     }
@@ -162,6 +187,10 @@ if (productCard) {
         window.location.href = "/produto.html";
     })
 }
+
+
+
+
 
 
 
