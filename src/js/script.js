@@ -62,7 +62,7 @@ if (menuCanvas) {
 
         acaoDobrar = misturador.clipAction(gltf.animations[1]);
         acaoMovimento = misturador.clipAction(gltf.animations[0]);
-    
+
         modeloTrotinete.traverse((child) => {
             if (child.isMesh) {
                 console.log("Peça:", child.name, "| Material:", child.material.name);
@@ -90,17 +90,37 @@ if (menuCanvas) {
         })
     }
 
-    function tocarMovimentoUmaVez() {
-        if (!acaoMovimento)
-            return;
+    let aMonitorizarMovimento = false;
 
+    function tocarMovimentoUmaVez() {
+        if (!acaoMovimento) return;
+    
+        camara.position.set(0, 0.65, 3.2);
         acaoMovimento.stop();
         acaoMovimento.reset();
-        acaoMovimento.setLoop(THREE.LoopOnce);
-        acaoMovimento.clampWhenFinished = true;
+        acaoMovimento.setLoop(THREE.LoopOnce);  
+        acaoMovimento.clampWhenFinished = false;
         acaoMovimento.timeScale = 1;
         acaoMovimento.play();
+
+        aMonitorizarMovimento = true;
     }
+
+    function registarFimMovimento(mixer) {
+        if (!mixer) return;
+
+        mixer.addEventListener('finished', (evento) => {
+            if (evento.action === acaoMovimento && aMonitorizarMovimento) {
+                aMonitorizarMovimento = false;
+                acaoMovimento.stop();
+                acaoMovimento.time = 0;
+                if (misturador) {
+                    misturador.update(0);
+                }
+            }
+        });
+    }
+
 
     let dobrado = false;
 
@@ -237,10 +257,7 @@ if (menuCanvas) {
     }
 
     animar();
-
-
-
-
+}
 
 
 const btnExplorar = document.querySelector('.hero-content button');
@@ -260,9 +277,6 @@ if (productCard) {
     })
 }
 
-
-
-}
 
 
 
