@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { Timer } from 'three/addons/misc/Timer.js';
 
 let cena = new THREE.Scene();
 
@@ -228,7 +227,7 @@ if (menuCanvas) {
 
 
     let delta = 0;
-    const clock = new Timer();
+    let clock = new THREE.Timer();
     const latencia_minimo = 1 / 60;
 
     function animar() {
